@@ -48,6 +48,26 @@ export const heroLinks: InlineLink[] = [
 
 export const projects: Project[] = [
   {
+    name: "unbotch",
+    description:
+      "Runs your project. When it fails, it works out why, checks the guess on your machine, offers a fix, and runs it again. Plain rules, no LLM, nothing leaves your laptop.",
+    stack: ["Go", "CLI"],
+    links: [
+      {
+        label: "site",
+        href: "https://pritam-ago.github.io/unbotch/",
+        external: true,
+        hint: " for unbotch",
+      },
+      {
+        label: "source",
+        href: "https://github.com/pritam-ago/unbotch",
+        external: true,
+        hint: " for unbotch",
+      },
+    ],
+  },
+  {
     name: "drift",
     description:
       "Snapshot your dev Postgres, see which rows changed, put them back. No replication slot, no superuser.",
@@ -64,6 +84,48 @@ export const projects: Project[] = [
         href: "https://github.com/pritam-ago/driftjs",
         external: true,
         hint: " for drift",
+      },
+    ],
+  },
+  {
+    name: "Nunatak",
+    description:
+      "Offline question answering for polar field teams. Cites the document and page for every claim, and says so when the library doesn’t cover it. Built by a team of five at HackNorth 2026.",
+    stack: ["Go", "Ollama", "HNSW", "BM25"],
+    links: [
+      {
+        label: "source",
+        href: "https://github.com/pritam-ago/nunatak",
+        external: true,
+        hint: " for Nunatak",
+      },
+    ],
+  },
+  {
+    name: "purrl",
+    description:
+      "Ask your terminal where a file went, in your own words. Searches file names with local embeddings, so nothing leaves your machine.",
+    stack: ["Rust", "SQLite", "Ollama"],
+    links: [
+      {
+        label: "source",
+        href: "https://github.com/pritam-ago/purrl",
+        external: true,
+        hint: " for purrl",
+      },
+    ],
+  },
+  {
+    name: "File Management System",
+    description:
+      "Multi-tenant file and folder storage with per-user access control and S3-backed uploads.",
+    stack: ["Node.js", "Express", "MongoDB", "AWS S3", "Next.js"],
+    links: [
+      {
+        label: "source",
+        href: "https://github.com/pritam-ago/filesystem",
+        external: true,
+        hint: " for File Management System",
       },
     ],
   },
@@ -87,45 +149,11 @@ export const projects: Project[] = [
       },
     ],
   },
-  {
-    name: "meow-cli",
-    description:
-      "A terminal-native assistant that reads a folder and answers questions about what’s in it.",
-    stack: ["Rust"],
-    links: [
-      {
-        label: "source",
-        href: "https://github.com/pritam-ago/meow-cli",
-        external: true,
-        hint: " for meow-cli",
-      },
-    ],
-  },
-  {
-    name: "File Management System",
-    description:
-      "Multi-tenant file and folder storage with per-user access control and S3-backed uploads.",
-    stack: ["Node.js", "Express", "MongoDB", "AWS S3", "Next.js"],
-    links: [
-      {
-        label: "live",
-        href: "https://filesystem.up.railway.app",
-        external: true,
-        hint: " site for File Management System",
-      },
-      {
-        label: "source",
-        href: "https://github.com/pritam-ago/filesystem",
-        external: true,
-        hint: " for File Management System",
-      },
-    ],
-  },
 ]
 
 export const about: string[] = [
-  "CS undergrad. I’ve been writing code for about seven years, and most of what I enjoy sits behind the interface — request paths, data models, the parts that decide whether a thing holds up under load.",
-  "Lately that’s meant Go, Rust, and a lot of time in Postgres and Linux. I’d rather self-host a thing and understand it end to end than wire together someone else’s managed service. Currently working toward cloud and distributed systems work.",
+  "CS undergrad at SRM, Chennai, graduating in 2028. I’ve been writing code for about seven years, and most of what I enjoy sits behind the interface — request paths, data models, the parts that decide whether a thing holds up under load.",
+  "Right now I’m going deeper into Go by writing a small Redis server from scratch: TCP, the wire protocol, expiry, persistence. Raft is next. I’d rather self-host a thing and understand it end to end than wire together someone else’s managed service, and I’m working toward backend, infrastructure and security.",
 ]
 
 export const stackGroups: StackGroup[] = [
@@ -136,7 +164,7 @@ export const stackGroups: StackGroup[] = [
 ]
 
 export const contact = {
-  blurb: "Open to backend and infrastructure roles, and to talking about anything self-hosted.",
+  blurb: "Open to backend and infrastructure internships and roles, and to talking about anything self-hosted.",
   email: site.email,
 } as const
 
