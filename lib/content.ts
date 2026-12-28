@@ -6,8 +6,6 @@ export interface InlineLink {
   external?: boolean
   /** Visually hidden suffix so the accessible name stands on its own out of context. */
   hint?: string
-  /** Shows this icon in place of the label, which stays as the accessible name. */
-  icon?: "mail"
 }
 
 export interface Demo {
@@ -51,9 +49,18 @@ export interface StackGroup {
   items: string[]
 }
 
-export interface SocialLink extends InlineLink {
-  external: true
-  hint: string
+export type SocialIcon = "github" | "linkedin" | "x" | "mail"
+
+/** A link shown as an icon only. */
+export interface SocialLink {
+  icon: SocialIcon
+  /** Accessible name. */
+  label: string
+  /** Tooltip text. */
+  title: string
+  href: string
+  /** Opens in a new tab with noopener/noreferrer. Omit for mailto. */
+  external?: boolean
 }
 
 export const site = {
@@ -86,11 +93,6 @@ export const navItems: NavItem[] = [
   { id: "about", label: "About" },
   { id: "stack", label: "Stack" },
   { id: "contact", label: "Contact" },
-]
-
-export const heroLinks: InlineLink[] = [
-  { label: "github", href: "https://github.com/pritam-ago", external: true, hint: " profile" },
-  { label: "email", href: "mailto:pritamsocrates@gmail.com", hint: ` ${site.email}` },
 ]
 
 export const projects: Project[] = [
@@ -261,22 +263,44 @@ export const contact = {
   email: site.email,
 } as const
 
+const githubLink: SocialLink = {
+  icon: "github",
+  label: "GitHub",
+  title: "GitHub",
+  href: "https://github.com/pritam-ago",
+  external: true,
+}
+
+const emailLink: SocialLink = {
+  icon: "mail",
+  label: `email ${site.email}`,
+  title: "Email",
+  href: `mailto:${site.email}`,
+}
+
 export const socialLinks: SocialLink[] = [
-  { label: "github", href: "https://github.com/pritam-ago", external: true, hint: " profile" },
+  githubLink,
   {
-    label: "linkedin",
+    icon: "linkedin",
+    label: "LinkedIn",
+    title: "LinkedIn",
     href: "https://www.linkedin.com/in/vikas-pritam/",
     external: true,
-    hint: " profile",
   },
-  { label: "x", href: "https://x.com/coldpacket", external: true, hint: " profile" },
+  {
+    icon: "x",
+    label: "X (coldpacket)",
+    title: "X (coldpacket)",
+    href: "https://x.com/coldpacket",
+    external: true,
+  },
 ]
 
+/** The intro's row below lg. */
+export const heroLinks: SocialLink[] = [githubLink, emailLink]
+
 /** The left column's row on wide screens. */
-export const sidebarLinks: InlineLink[] = [
-  ...socialLinks,
-  { label: "email", href: `mailto:${site.email}`, hint: ` ${site.email}`, icon: "mail" },
-]
+export const sidebarLinks: SocialLink[] = [...socialLinks, emailLink]
 
 export const footer = {
   copyright: "© 2026 Vikas Pritam S",

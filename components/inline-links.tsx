@@ -1,5 +1,3 @@
-import { Mail } from "lucide-react"
-
 import { cn } from "@/lib/utils"
 import type { InlineLink } from "@/lib/content"
 
@@ -28,14 +26,7 @@ export function InlineLinks({ links, className }: InlineLinksProps) {
             className="link-inline"
             {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
-            {link.icon === "mail" ? (
-              <>
-                <Mail aria-hidden="true" className="h-[1.0625rem] w-[1.0625rem]" />
-                <span className="sr-only">{link.label}</span>
-              </>
-            ) : (
-              link.label
-            )}
+            {link.label}
             {link.hint ? <span className="sr-only">{link.hint}</span> : null}
           </a>
         </li>

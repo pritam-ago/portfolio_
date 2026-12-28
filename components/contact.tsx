@@ -1,5 +1,5 @@
-import { InlineLinks } from "@/components/inline-links"
 import { Section } from "@/components/section"
+import { SocialLinks } from "@/components/social-links"
 import { contact, socialLinks } from "@/lib/content"
 
 export function Contact() {
@@ -14,7 +14,7 @@ export function Contact() {
           {contact.email}
         </a>
       </p>
-      <InlineLinks links={socialLinks} className="mt-4" />
+      <SocialLinks links={socialLinks} className="mt-4" />
     </Section>
   )
 }

@@ -1,5 +1,5 @@
-import { InlineLinks } from "@/components/inline-links"
 import { SectionNav } from "@/components/section-nav"
+import { SocialLinks } from "@/components/social-links"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { hero, heroLinks, navItems, resumeLink, sidebarLinks } from "@/lib/content"
 
@@ -34,9 +34,9 @@ export function Hero() {
           {resumeLink.label}
         </a>
       </p>
-      <InlineLinks links={heroLinks} className="mt-2 lg:hidden" />
+      <SocialLinks links={heroLinks} className="mt-2 lg:hidden" />
       <div className="hidden lg:mt-auto lg:flex lg:items-center lg:justify-between lg:pt-8">
-        <InlineLinks links={sidebarLinks} className="my-0" />
+        <SocialLinks links={sidebarLinks} className="my-0" />
         <ThemeToggle />
       </div>
     </section>
