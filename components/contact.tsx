@@ -9,7 +9,7 @@ export function Contact() {
       <p className="mt-6">
         <a
           href={`mailto:${contact.email}`}
-          className="inline-flex min-h-[2.75rem] items-center font-medium transition-colors duration-150 hover:text-accent sm:text-lg [overflow-wrap:anywhere]"
+          className="inline-flex min-h-[2.75rem] items-center font-medium underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline sm:text-lg [overflow-wrap:anywhere]"
         >
           {contact.email}
         </a>

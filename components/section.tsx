@@ -11,7 +11,7 @@ export function Section({ id, label, children }: SectionProps) {
   const labelId = `${id}-label`
 
   return (
-    <section id={id} aria-labelledby={labelId}>
+    <section id={id} aria-labelledby={labelId} className="scroll-mt-20 lg:scroll-mt-16">
       <h2 id={labelId} className="text-label font-normal uppercase text-muted">
         {label}
       </h2>

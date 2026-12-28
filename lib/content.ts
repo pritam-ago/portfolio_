@@ -6,6 +6,18 @@ export interface InlineLink {
   external?: boolean
   /** Visually hidden suffix so the accessible name stands on its own out of context. */
   hint?: string
+  /** Shows this icon in place of the label, which stays as the accessible name. */
+  icon?: "mail"
+}
+
+export interface Demo {
+  /** Animated GIF. */
+  src: string
+  /** Static frame shown instead when prefers-reduced-motion is set. */
+  still: string
+  width: number
+  height: number
+  alt: string
 }
 
 export interface Project {
@@ -13,6 +25,25 @@ export interface Project {
   description: string
   stack: string[]
   links: InlineLink[]
+  /** One muted line of evidence: releases, CI, coverage. */
+  proof?: string
+  demo?: Demo
+}
+
+export interface Article {
+  title: string
+  href: string
+  /** Where it was published. */
+  source: string
+  /** ISO date, for the time element. */
+  date: string
+  dateLabel: string
+}
+
+export interface NavItem {
+  /** Matches the id of the section it points at. */
+  id: string
+  label: string
 }
 
 export interface StackGroup {
@@ -37,11 +68,27 @@ export const site = {
 export const hero = {
   name: "Vikas Pritam S",
   role: "Backend and infrastructure.",
+  proof:
+    "Built unbotch, a Go CLI shipped on Homebrew and Scoop. 3rd-year CS at SRM Chennai, looking for summer 2027 backend and infrastructure internships.",
   summary: "I build services, developer tools, and the systems that run them.",
 } as const
 
+export const resumeLink: InlineLink = {
+  label: "Resume (PDF)",
+  href: "/resume/resume.pdf",
+  external: true,
+}
+
+/** In page order. */
+export const navItems: NavItem[] = [
+  { id: "work", label: "Work" },
+  { id: "writing", label: "Writing" },
+  { id: "about", label: "About" },
+  { id: "stack", label: "Stack" },
+  { id: "contact", label: "Contact" },
+]
+
 export const heroLinks: InlineLink[] = [
-  { label: "resume", href: "/resume/resume.pdf", external: true, hint: " (PDF)" },
   { label: "github", href: "https://github.com/pritam-ago", external: true, hint: " profile" },
   { label: "email", href: "mailto:pritamsocrates@gmail.com", hint: ` ${site.email}` },
 ]
@@ -52,6 +99,15 @@ export const projects: Project[] = [
     description:
       "Runs your project. When it fails, it works out why, checks the guess on your machine, offers a fix, and runs it again. Plain rules, no LLM, nothing leaves your laptop.",
     stack: ["Go", "CLI"],
+    proof:
+      "v0.6.0 on Homebrew, Scoop and an install script · CI on Windows, macOS and Linux · fixes or explains 51 of 62 known setup problems",
+    demo: {
+      src: "/unbotch-demo.gif",
+      still: "/unbotch-demo.png",
+      width: 860,
+      height: 872,
+      alt: "unbotch up on a project with no .env: it offers to create one, installs both parts, starts the server, then the client",
+    },
     links: [
       {
         label: "site",
@@ -64,6 +120,20 @@ export const projects: Project[] = [
         href: "https://github.com/pritam-ago/unbotch",
         external: true,
         hint: " for unbotch",
+      },
+    ],
+  },
+  {
+    name: "Touchy Bandit",
+    description:
+      "Anonymous one-on-one chat with strangers. Go and WebSockets with Google sign-in, self-hosted on an Azure VM in Docker behind Caddy.",
+    stack: ["Go", "WebSockets", "SQLite", "Docker", "Caddy", "Azure"],
+    links: [
+      {
+        label: "live",
+        href: "https://touchybandit.xyz",
+        external: true,
+        hint: " site for Touchy Bandit",
       },
     ],
   },
@@ -102,6 +172,26 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "TEXUS ’26",
+    description:
+      "Official site for SRM Ramapuram’s two-day campus fest — event listings, registration flow, and sponsor tiers.",
+    stack: ["Next.js", "Supabase", "Tailwind"],
+    links: [
+      {
+        label: "live",
+        href: "https://texus26-one.vercel.app",
+        external: true,
+        hint: " site for TEXUS ’26",
+      },
+      {
+        label: "source",
+        href: "https://github.com/pritam-ago/texus26",
+        external: true,
+        hint: " for TEXUS ’26",
+      },
+    ],
+  },
+  {
     name: "purrl",
     description:
       "Ask your terminal where a file went, in your own words. Searches file names with local embeddings, so nothing leaves your machine.",
@@ -129,25 +219,15 @@ export const projects: Project[] = [
       },
     ],
   },
+]
+
+export const articles: Article[] = [
   {
-    name: "TEXUS ’26",
-    description:
-      "Official site for SRM Ramapuram’s two-day campus fest — event listings, registration flow, and sponsor tiers.",
-    stack: ["Next.js", "Supabase", "Tailwind"],
-    links: [
-      {
-        label: "live",
-        href: "https://texus26-one.vercel.app",
-        external: true,
-        hint: " site for TEXUS ’26",
-      },
-      {
-        label: "source",
-        href: "https://github.com/pritam-ago/texus26",
-        external: true,
-        hint: " for TEXUS ’26",
-      },
-    ],
+    title: "I got tired of setup errors, so I built a tool that fixes them without AI",
+    href: "https://dev.to/coldpacket/i-got-tired-of-setup-errors-so-i-built-a-tool-that-fixes-them-without-ai-54jk",
+    source: "dev.to",
+    date: "2026-12-27",
+    dateLabel: "December 2026",
   },
 ]
 
@@ -160,7 +240,20 @@ export const stackGroups: StackGroup[] = [
   { label: "Languages", items: ["Go", "TypeScript", "Rust", "Python", "JavaScript"] },
   { label: "Backend", items: ["Node.js", "Express", "Fiber", "REST", "WebSockets"] },
   { label: "Data", items: ["PostgreSQL", "MongoDB", "Prisma", "Redis"] },
-  { label: "Infra", items: ["Docker", "Linux", "AWS", "Vercel", "Railway", "Git"] },
+  {
+    label: "Infra",
+    items: [
+      "Docker",
+      "Linux",
+      "AWS",
+      "Vercel",
+      "Railway",
+      "Git",
+      "GitHub Actions",
+      "Caddy",
+      "Azure",
+    ],
+  },
 ]
 
 export const contact = {
@@ -176,7 +269,13 @@ export const socialLinks: SocialLink[] = [
     external: true,
     hint: " profile",
   },
-  { label: "x", href: "https://x.com/MonsterTonGames", external: true, hint: " profile" },
+  { label: "x", href: "https://x.com/coldpacket", external: true, hint: " profile" },
+]
+
+/** The left column's row on wide screens. */
+export const sidebarLinks: InlineLink[] = [
+  ...socialLinks,
+  { label: "email", href: `mailto:${site.email}`, hint: ` ${site.email}`, icon: "mail" },
 ]
 
 export const footer = {

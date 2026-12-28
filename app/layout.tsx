@@ -65,10 +65,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           disableTransitionOnChange
         >
           <SiteHeader />
-          <main className="mx-auto w-full max-w-content space-y-20 px-5 py-16 sm:px-6 md:space-y-28 md:py-24">
-            {children}
-          </main>
-          <SiteFooter />
+          {/* From lg up this is a two-column grid: main dissolves into it, so the intro
+              takes the left column and the sections and footer share the right one. */}
+          <div className="lg:mx-auto lg:grid lg:max-w-[76rem] lg:grid-cols-[26rem_minmax(0,1fr)] lg:gap-x-12 xl:gap-x-16">
+            <main className="mx-auto w-full max-w-content space-y-20 px-5 py-16 sm:px-6 md:space-y-28 md:py-24 lg:contents">
+              {children}
+            </main>
+            <SiteFooter />
+          </div>
         </ThemeProvider>
         <script
           type="application/ld+json"

@@ -62,7 +62,7 @@
 @layer components {
   /* Inline text link with a 44px hit area that does not inflate the line box. */
   .link-inline {
-    @apply inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center justify-center px-1.5 transition-colors duration-150 hover:text-accent;
+    @apply inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center justify-center px-1.5 text-fg underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline;
   }
 
   /* Pulls a row of .link-inline back onto the surrounding vertical rhythm. */
