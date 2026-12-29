@@ -7,7 +7,7 @@ import { Hero } from "@/components/hero"
 import { Stack } from "@/components/stack"
 import { Work } from "@/components/work"
 import { Writing } from "@/components/writing"
-import { hero, site, socialLinks } from "@/lib/content"
+import { flagship, hero, projects, site, socialLinks } from "@/lib/content"
 
 // Set here and not in the root layout, where every other page would claim to be the home page.
 export const metadata: Metadata = {
@@ -18,6 +18,22 @@ export const metadata: Metadata = {
 
 const websiteId = `${site.url}/#website`
 const personId = `${site.url}/#person`
+
+/** The projects the About section names, matched to their entries in lib/content.ts. */
+const ownWork = [flagship, ...projects.filter((project) => ["Touchy Bandit", "drift", "purrl"].includes(project.name))]
+
+const workJsonLd = ownWork.map((project) => {
+  const source = project.links.find((link) => link.label === "source")
+  return {
+    "@type": source ? "SoftwareSourceCode" : "CreativeWork",
+    "@id": `${site.url}/#${project.name.toLowerCase().replaceAll(" ", "-")}`,
+    name: project.name,
+    description: project.description,
+    url: project.links[0].href,
+    ...(source ? { codeRepository: source.href, programmingLanguage: project.stack[0] } : {}),
+    author: { "@id": personId },
+  }
+})
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -49,6 +65,7 @@ const jsonLd = {
       affiliation: { "@type": "CollegeOrUniversity", name: site.university },
       sameAs: socialLinks.map((link) => link.href),
     },
+    ...workJsonLd,
   ],
 }
 

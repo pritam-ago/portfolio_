@@ -91,7 +91,7 @@ export const site = {
   description:
     "Vikas Pritam S, online as coldpacket. CS student in Chennai building backend services and developer tools in Go, including unbotch.",
   /** For the sitemap. Change it only when the page’s content really changes; Google ignores dates it can’t trust. */
-  updated: "2026-12-29",
+  updated: "2026-12-30",
   email: "pritamsocrates@gmail.com",
 } as const
 
@@ -320,7 +320,9 @@ export const fallbackArticles: Article[] = [
 ]
 
 export const about: string[] = [
-  "CS undergrad at SRM, Chennai, graduating in 2028. I’ve been writing code for about seven years, and most of what I enjoy sits behind the interface — request paths, data models, the parts that decide whether a thing holds up under load.",
+  // Says plainly who coldpacket is, for people and for search engines. Keep both names in it.
+  "coldpacket is the name I use online. I’m Vikas Pritam, a CS student in Chennai. I built unbotch, drift, purrl and Touchy Bandit, I write on DEV.to, and I post what I’m learning on X.",
+  "I’m at SRM, graduating in 2028. I’ve been writing code for about seven years, and most of what I enjoy sits behind the interface — request paths, data models, the parts that decide whether a thing holds up under load.",
   "Right now I’m going deeper into Go by starting a small Redis server from scratch: TCP, the wire protocol, expiry, persistence. Raft is next. I’d rather self-host a thing and understand it end to end than wire together someone else’s managed service, and I’m working toward backend, infrastructure and security.",
 ]
 
