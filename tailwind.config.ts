@@ -5,6 +5,10 @@ const config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      screens: {
+        // Two-column layout in a short window: the left column tightens so it still fits.
+        short: { raw: "(min-width: 1024px) and (max-height: 800px)" },
+      },
       colors: {
         bg: "var(--bg)",
         fg: "var(--fg)",

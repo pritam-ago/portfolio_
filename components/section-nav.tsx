@@ -93,7 +93,7 @@ export function SectionNav({ items, className }: SectionNavProps) {
                   setActive(id)
                 }}
                 className={cn(
-                  "group inline-flex min-h-[2rem] items-center gap-3 underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline",
+                  "group inline-flex min-h-[2rem] items-center gap-3 short:min-h-[1.625rem] underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline",
                   isActive && "font-medium text-accent"
                 )}
               >
