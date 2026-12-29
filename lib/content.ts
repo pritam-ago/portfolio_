@@ -214,26 +214,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "TEXUS ’26",
-    description:
-      "Official site for SRM Ramapuram’s two-day campus fest — event listings, registration flow, and sponsor tiers.",
-    stack: ["Next.js", "Supabase", "Tailwind"],
-    links: [
-      {
-        label: "live",
-        href: "https://texus26-one.vercel.app",
-        external: true,
-        hint: " site for TEXUS ’26",
-      },
-      {
-        label: "source",
-        href: "https://github.com/pritam-ago/texus26",
-        external: true,
-        hint: " for TEXUS ’26",
-      },
-    ],
-  },
-  {
     name: "purrl",
     description:
       "Ask your terminal where a file went, in your own words. Searches file names with local embeddings, so nothing leaves your machine.",
