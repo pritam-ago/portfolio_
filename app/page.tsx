@@ -12,6 +12,8 @@ import { hero, site, socialLinks } from "@/lib/content"
 // Set here and not in the root layout, where every other page would claim to be the home page.
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  // Google Search Console checks this again from time to time, so it has to stay.
+  verification: { google: "884GzvIGGHFpvGAu5m0-XeC5rbBUjGgGrgfWU42OUG4" },
 }
 
 const websiteId = `${site.url}/#website`
