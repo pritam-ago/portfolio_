@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react"
 
+import { NavLink } from "@/components/nav-link"
 import type { NavItem } from "@/lib/content"
-import { cn } from "@/lib/utils"
 
 interface SectionNavProps {
   items: NavItem[]
@@ -85,30 +85,22 @@ export function SectionNav({ items, className }: SectionNavProps) {
           const isActive = id === active
           return (
             <li key={id}>
-              <a
+              <NavLink
                 href={`#${id}`}
-                aria-current={isActive ? "location" : undefined}
+                current={isActive ? "location" : undefined}
                 onClick={() => {
                   jumpedAt.current = performance.now()
                   setActive(id)
                 }}
-                className={cn(
-                  "group inline-flex min-h-[2rem] items-center gap-3 short:min-h-[1.625rem] underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline",
-                  isActive && "font-medium text-accent"
-                )}
               >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "h-px bg-current transition-[width] duration-150",
-                    isActive ? "w-10" : "w-5 group-hover:w-10"
-                  )}
-                />
                 {label}
-              </a>
+              </NavLink>
             </li>
           )
         })}
+        <li>
+          <NavLink href="/now">Now</NavLink>
+        </li>
       </ul>
     </nav>
   )

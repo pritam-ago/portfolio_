@@ -1,3 +1,5 @@
+import type { Metadata } from "next"
+
 import { About } from "@/components/about"
 import { Contact } from "@/components/contact"
 import { Exploring } from "@/components/exploring"
@@ -5,6 +7,9 @@ import { Hero } from "@/components/hero"
 import { Stack } from "@/components/stack"
 import { Work } from "@/components/work"
 import { Writing } from "@/components/writing"
+
+// Set per page: in the layout, every other page would claim to be the home page.
+export const metadata: Metadata = { alternates: { canonical: "/" } }
 
 export default function Home() {
   return (

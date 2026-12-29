@@ -20,7 +20,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.title,
   description: site.description,
-  alternates: { canonical: "/" },
   icons: { icon: "/logo.png", apple: "/logo.png" },
   openGraph: {
     type: "profile",

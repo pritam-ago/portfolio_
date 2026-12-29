@@ -38,6 +38,12 @@ export interface FlagshipProject extends Project {
   demo: Demo
 }
 
+export interface NowEntry {
+  name: string
+  note: string
+  links?: InlineLink[]
+}
+
 export interface Interest {
   name: string
   note: string
@@ -279,6 +285,56 @@ export const exploring = {
   ] satisfies Interest[],
 }
 
+/**
+ * The /now page. Update `updated` whenever you change an entry. If it goes three
+ * months without a change, take the link out of the navigation.
+ */
+export const now = {
+  title: "Now",
+  description: "What Vikas Pritam S is building, learning and looking for at the moment.",
+  updated: "2026-12-29",
+  entries: [
+    {
+      name: "Building",
+      note: "unbotch. Version 0.8.0 adds a machine check, error explanations without running a project, and a beginner mode.",
+      links: [
+        {
+          label: "changelog",
+          href: "https://github.com/pritam-ago/unbotch/blob/main/CHANGELOG.md",
+          external: true,
+          hint: " for unbotch",
+        },
+      ],
+    },
+    {
+      name: "Learning",
+      note: "Networking, by starting a small Redis-compatible server in Go. So far it only answers PING. Next are the wire protocol, then storing and expiring keys.",
+    },
+    {
+      name: "Contributing",
+      note: "Small fixes to other people’s projects. Three were merged in late December 2026, across two of them.",
+      links: [
+        {
+          label: "data-fabric",
+          href: "https://github.com/RhinoLink-Tech/data-fabric/pulls?q=author%3Apritam-ago",
+          external: true,
+          hint: " pull requests",
+        },
+        {
+          label: "f3-nation",
+          href: "https://github.com/F3-Nation/f3-nation/pulls?q=author%3Apritam-ago",
+          external: true,
+          hint: " pull requests",
+        },
+      ],
+    },
+    {
+      name: "Looking for",
+      note: "A summer 2027 internship in backend or infrastructure.",
+    },
+  ] as NowEntry[],
+}
+
 export const devto = {
   username: "coldpacket",
   profile: "https://dev.to/coldpacket",
@@ -297,7 +353,7 @@ export const fallbackArticles: Article[] = [
 
 export const about: string[] = [
   "CS undergrad at SRM, Chennai, graduating in 2028. I’ve been writing code for about seven years, and most of what I enjoy sits behind the interface — request paths, data models, the parts that decide whether a thing holds up under load.",
-  "Right now I’m going deeper into Go by writing a small Redis server from scratch: TCP, the wire protocol, expiry, persistence. Raft is next. I’d rather self-host a thing and understand it end to end than wire together someone else’s managed service, and I’m working toward backend, infrastructure and security.",
+  "Right now I’m going deeper into Go by starting a small Redis server from scratch: TCP, the wire protocol, expiry, persistence. Raft is next. I’d rather self-host a thing and understand it end to end than wire together someone else’s managed service, and I’m working toward backend, infrastructure and security.",
 ]
 
 export const stackGroups: StackGroup[] = [
@@ -323,6 +379,10 @@ export const stackGroups: StackGroup[] = [
 export const contact = {
   blurb: "Open to backend and infrastructure internships and roles, and to talking about anything self-hosted.",
   email: site.email,
+  issues: {
+    label: "Report an unbotch problem on GitHub",
+    href: "https://github.com/pritam-ago/unbotch/issues",
+  },
 } as const
 
 const githubLink: SocialLink = {
