@@ -23,9 +23,24 @@ export interface Project {
   description: string
   stack: string[]
   links: InlineLink[]
-  /** One muted line of evidence: releases, CI, coverage. */
-  proof?: string
-  demo?: Demo
+}
+
+export interface Fact {
+  label: string
+  value: string
+}
+
+/** The one project that gets a full write-up above the list. */
+export interface FlagshipProject extends Project {
+  facts: Fact[]
+  /** What it does, in order. */
+  steps: string[]
+  demo: Demo
+}
+
+export interface Interest {
+  name: string
+  note: string
 }
 
 export interface Article {
@@ -36,6 +51,7 @@ export interface Article {
   /** ISO date, for the time element. */
   date: string
   dateLabel: string
+  readingMinutes?: number
 }
 
 export interface NavItem {
@@ -89,42 +105,66 @@ export const resumeLink: InlineLink = {
 /** In page order. */
 export const navItems: NavItem[] = [
   { id: "work", label: "Work" },
+  { id: "exploring", label: "Exploring" },
   { id: "writing", label: "Writing" },
   { id: "about", label: "About" },
   { id: "stack", label: "Stack" },
   { id: "contact", label: "Contact" },
 ]
 
-export const projects: Project[] = [
-  {
-    name: "unbotch",
-    description:
-      "Runs your project. When it fails, it works out why, checks the guess on your machine, offers a fix, and runs it again. Plain rules, no LLM, nothing leaves your laptop.",
-    stack: ["Go", "CLI"],
-    proof:
-      "v0.6.0 on Homebrew, Scoop and an install script · CI on Windows, macOS and Linux · fixes or explains 51 of 62 known setup problems",
-    demo: {
-      src: "/unbotch-demo.gif",
-      still: "/unbotch-demo.png",
-      width: 860,
-      height: 872,
-      alt: "unbotch up on a project with no .env: it offers to create one, installs both parts, starts the server, then the client",
+/** Check these against the latest unbotch release before changing them. */
+export const flagship: FlagshipProject = {
+  name: "unbotch",
+  description:
+    "Runs a project you just cloned. When it fails, unbotch looks for the cause with plain rules, checks it on your machine, offers a fix, and runs it again. No LLM, and nothing leaves your laptop.",
+  stack: ["Go", "CLI"],
+  steps: [
+    "Run the project",
+    "Match the error to a rule",
+    "Check the cause on this machine",
+    "Offer a fix, and ask first",
+    "Run it again",
+  ],
+  facts: [
+    { label: "Status", value: "Early, in active development. Latest release 0.7.0." },
+    { label: "Install", value: "Homebrew, Scoop, an install script or a download" },
+    { label: "Tested", value: "On Windows, macOS and Linux in CI" },
+    {
+      label: "Limits",
+      value:
+        "It doesn’t recognise every error, and it can be wrong. It never edits your code.",
     },
-    links: [
-      {
-        label: "site",
-        href: "https://pritam-ago.github.io/unbotch/",
-        external: true,
-        hint: " for unbotch",
-      },
-      {
-        label: "source",
-        href: "https://github.com/pritam-ago/unbotch",
-        external: true,
-        hint: " for unbotch",
-      },
-    ],
+  ],
+  demo: {
+    src: "/unbotch-demo.gif",
+    still: "/unbotch-demo.png",
+    width: 860,
+    height: 872,
+    alt: "unbotch up on a project with no .env: it offers to create one, installs both parts, starts the server, then the client",
   },
+  links: [
+    {
+      label: "site",
+      href: "https://pritam-ago.github.io/unbotch/",
+      external: true,
+      hint: " for unbotch",
+    },
+    {
+      label: "source",
+      href: "https://github.com/pritam-ago/unbotch",
+      external: true,
+      hint: " for unbotch",
+    },
+    {
+      label: "releases",
+      href: "https://github.com/pritam-ago/unbotch/releases",
+      external: true,
+      hint: " of unbotch",
+    },
+  ],
+}
+
+export const projects: Project[] = [
   {
     name: "Touchy Bandit",
     description:
@@ -156,20 +196,6 @@ export const projects: Project[] = [
         href: "https://github.com/pritam-ago/driftjs",
         external: true,
         hint: " for drift",
-      },
-    ],
-  },
-  {
-    name: "Nunatak",
-    description:
-      "Offline question answering for polar field teams. Cites the document and page for every claim, and says so when the library doesn’t cover it. Built by a team of five at HackNorth 2026.",
-    stack: ["Go", "Ollama", "HNSW", "BM25"],
-    links: [
-      {
-        label: "source",
-        href: "https://github.com/pritam-ago/nunatak",
-        external: true,
-        hint: " for Nunatak",
       },
     ],
   },
@@ -223,7 +249,35 @@ export const projects: Project[] = [
   },
 ]
 
-export const articles: Article[] = [
+export const exploring = {
+  intro: "I’m learning systems by building small pieces of them. I haven’t picked a specialism yet.",
+  interests: [
+    {
+      name: "Linux and processes",
+      note: "How programs are started, watched and stopped, along with everything they start themselves. unbotch depends on this.",
+    },
+    {
+      name: "Networking and protocols",
+      note: "Sockets and wire formats. I’ve just started a small Redis-compatible server in Go; so far it only answers PING.",
+    },
+    {
+      name: "Databases and storage",
+      note: "What Postgres records about its own tables and keys, which drift is built on. Next, how rows reach the disk.",
+    },
+    {
+      name: "Distributed systems",
+      note: "Raft, after the Redis server. Nothing to show yet.",
+    },
+  ] satisfies Interest[],
+}
+
+export const devto = {
+  username: "coldpacket",
+  profile: "https://dev.to/coldpacket",
+} as const
+
+/** Shown when DEV.to can’t be reached during a build. The live list comes from lib/devto.ts. */
+export const fallbackArticles: Article[] = [
   {
     title: "I got tired of setup errors, so I built a tool that fixes them without AI",
     href: "https://dev.to/coldpacket/i-got-tired-of-setup-errors-so-i-built-a-tool-that-fixes-them-without-ai-54jk",
