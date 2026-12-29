@@ -14,7 +14,7 @@ export async function Writing() {
               href={article.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[2.75rem] items-center font-medium underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline"
+              className="text-link font-medium"
             >
               {article.title}
             </a>
@@ -37,7 +37,7 @@ export async function Writing() {
           href={devto.profile}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[2.75rem] items-center text-meta underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline"
+          className="text-link text-meta"
         >
           All posts on dev.to
         </a>

@@ -60,9 +60,14 @@
 }
 
 @layer components {
-  /* Inline text link with a 44px hit area that does not inflate the line box. */
+  /* A text link. The underline is always there, so it reads as a link without hovering. */
+  .text-link {
+    @apply inline-flex min-h-[2.75rem] items-center underline decoration-accent decoration-1 underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-2;
+  }
+
+  /* The same link in a row of short ones, with a 44px hit area that does not inflate the line box. */
   .link-inline {
-    @apply inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center justify-center px-1.5 text-fg underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline;
+    @apply text-link min-w-[2.75rem] justify-center px-1.5 text-fg;
   }
 
   /* Pulls a row of .link-inline back onto the surrounding vertical rhythm. */

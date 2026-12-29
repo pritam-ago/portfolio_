@@ -9,7 +9,7 @@ export function Contact() {
       <p className="mt-6">
         <a
           href={`mailto:${contact.email}`}
-          className="inline-flex min-h-[2.75rem] items-center font-medium underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline sm:text-lg [overflow-wrap:anywhere]"
+          className="text-link font-medium sm:text-lg [overflow-wrap:anywhere]"
         >
           {contact.email}
         </a>
@@ -19,7 +19,7 @@ export function Contact() {
           href={contact.issues.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[2.75rem] items-center text-meta underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline"
+          className="text-link text-meta"
         >
           {contact.issues.label}
         </a>
