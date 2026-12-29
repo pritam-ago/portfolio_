@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 
-import { now, site } from "@/lib/content"
+import { site } from "@/lib/content"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -9,12 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
-    },
-    {
-      url: `${site.url}/now`,
-      lastModified: now.updated,
-      changeFrequency: "monthly",
-      priority: 0.5,
     },
   ]
 }

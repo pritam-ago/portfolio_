@@ -38,15 +38,10 @@ export interface FlagshipProject extends Project {
   demo: Demo
 }
 
-export interface NowEntry {
-  name: string
-  note: string
-  links?: InlineLink[]
-}
-
 export interface Interest {
   name: string
   note: string
+  links?: InlineLink[]
 }
 
 export interface Article {
@@ -272,7 +267,7 @@ export const exploring = {
     },
     {
       name: "Networking and protocols",
-      note: "Sockets and wire formats. I’ve just started a small Redis-compatible server in Go; so far it only answers PING.",
+      note: "Sockets and wire formats. I’ve just started a small Redis-compatible server in Go; so far it only answers PING. Next are the wire protocol, then storing and expiring keys.",
     },
     {
       name: "Databases and storage",
@@ -282,37 +277,9 @@ export const exploring = {
       name: "Distributed systems",
       note: "Raft, after the Redis server. Nothing to show yet.",
     },
-  ] satisfies Interest[],
-}
-
-/**
- * The /now page. Update `updated` whenever you change an entry. If it goes three
- * months without a change, take the link out of the navigation.
- */
-export const now = {
-  title: "Now",
-  description: "What Vikas Pritam S is building, learning and looking for at the moment.",
-  updated: "2026-12-29",
-  entries: [
     {
-      name: "Building",
-      note: "unbotch. Version 0.8.0 adds a machine check, error explanations without running a project, and a beginner mode.",
-      links: [
-        {
-          label: "changelog",
-          href: "https://github.com/pritam-ago/unbotch/blob/main/CHANGELOG.md",
-          external: true,
-          hint: " for unbotch",
-        },
-      ],
-    },
-    {
-      name: "Learning",
-      note: "Networking, by starting a small Redis-compatible server in Go. So far it only answers PING. Next are the wire protocol, then storing and expiring keys.",
-    },
-    {
-      name: "Contributing",
-      note: "Small fixes to other people’s projects. Three were merged in late December 2026, across two of them.",
+      name: "Other people’s code",
+      note: "Small fixes to open source projects. Three were merged in December 2026, across two of them.",
       links: [
         {
           label: "data-fabric",
@@ -328,11 +295,7 @@ export const now = {
         },
       ],
     },
-    {
-      name: "Looking for",
-      note: "A summer 2027 internship in backend or infrastructure.",
-    },
-  ] as NowEntry[],
+  ] as Interest[],
 }
 
 export const devto = {

@@ -1,3 +1,4 @@
+import { InlineLinks } from "@/components/inline-links"
 import { Section } from "@/components/section"
 import { exploring } from "@/lib/content"
 
@@ -9,7 +10,10 @@ export function Exploring() {
         {exploring.interests.map((interest) => (
           <div key={interest.name} className="border-t border-line py-5 last:pb-0">
             <dt className="font-medium">{interest.name}</dt>
-            <dd className="mt-1 text-muted">{interest.note}</dd>
+            <dd className="mt-1">
+              <p className="text-muted">{interest.note}</p>
+              {interest.links ? <InlineLinks links={interest.links} className="mt-1" /> : null}
+            </dd>
           </div>
         ))}
       </dl>
