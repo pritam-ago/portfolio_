@@ -84,9 +84,14 @@ export const site = {
   url: "https://www.vikaspritam.dev",
   name: "Vikas Pritam S",
   handle: "coldpacket",
-  title: "Vikas Pritam S — Backend & Infrastructure",
+  /** The name most people would search for. */
+  shortName: "Vikas Pritam",
+  university: "SRM Institute of Science and Technology",
+  title: "Vikas Pritam S (coldpacket) — Backend & Infrastructure",
   description:
-    "Backend and infrastructure. I build services, developer tools, and the systems that run them.",
+    "Vikas Pritam S, online as coldpacket. CS student in Chennai building backend services and developer tools in Go, including unbotch.",
+  /** For the sitemap. Change it only when the page’s content really changes; Google ignores dates it can’t trust. */
+  updated: "2026-12-29",
   email: "pritamsocrates@gmail.com",
 } as const
 

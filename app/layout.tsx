@@ -5,7 +5,7 @@ import type { ReactNode } from "react"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
-import { hero, site, socialLinks } from "@/lib/content"
+import { site } from "@/lib/content"
 
 import "./globals.css"
 
@@ -20,7 +20,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.title,
   description: site.description,
-  alternates: { canonical: "/" },
   icons: { icon: "/logo.png", apple: "/logo.png" },
   openGraph: {
     type: "profile",
@@ -44,17 +43,6 @@ export const viewport: Viewport = {
   ],
 }
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  alternateName: site.handle,
-  url: site.url,
-  email: `mailto:${site.email}`,
-  description: `${hero.role} ${hero.summary}`,
-  sameAs: socialLinks.map((link) => link.href),
-}
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={jetbrainsMono.variable}>
@@ -75,10 +63,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <SiteFooter />
           </div>
         </ThemeProvider>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
       </body>
     </html>
   )

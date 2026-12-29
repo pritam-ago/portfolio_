@@ -1,3 +1,5 @@
+import type { Metadata } from "next"
+
 import { About } from "@/components/about"
 import { Contact } from "@/components/contact"
 import { Exploring } from "@/components/exploring"
@@ -5,6 +7,48 @@ import { Hero } from "@/components/hero"
 import { Stack } from "@/components/stack"
 import { Work } from "@/components/work"
 import { Writing } from "@/components/writing"
+import { hero, site, socialLinks } from "@/lib/content"
+
+// Set here and not in the root layout, where every other page would claim to be the home page.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+}
+
+const websiteId = `${site.url}/#website`
+const personId = `${site.url}/#person`
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: `${site.url}/`,
+      name: site.name,
+      alternateName: [site.handle, site.shortName],
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${site.url}/#page`,
+      url: `${site.url}/`,
+      name: site.title,
+      isPartOf: { "@id": websiteId },
+      mainEntity: { "@id": personId },
+    },
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: site.name,
+      alternateName: [site.handle, site.shortName],
+      url: `${site.url}/`,
+      email: `mailto:${site.email}`,
+      description: `${hero.role} ${hero.summary}`,
+      affiliation: { "@type": "CollegeOrUniversity", name: site.university },
+      sameAs: socialLinks.map((link) => link.href),
+    },
+  ],
+}
 
 export default function Home() {
   return (
@@ -18,6 +62,10 @@ export default function Home() {
         <Stack />
         <Contact />
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </>
   )
 }
