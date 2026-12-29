@@ -10,7 +10,7 @@ const monthAndYear = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 })
 
-/** Returns null for anything that isn't a usable dev.to article. */
+/** Returns null for anything that isn't one of our own dev.to articles. */
 function toArticle(value: unknown): Article | null {
   if (typeof value !== "object" || value === null) return null
   const { title, url, published_at, reading_time_minutes } = value as Record<string, unknown>
@@ -18,7 +18,7 @@ function toArticle(value: unknown): Article | null {
     return null
   }
   const published = new Date(published_at)
-  if (!url.startsWith("https://dev.to/") || Number.isNaN(published.getTime())) return null
+  if (!url.startsWith(`${devto.profile}/`) || Number.isNaN(published.getTime())) return null
 
   return {
     title,
@@ -42,7 +42,8 @@ async function fetchArticles(): Promise<Article[]> {
   if (!Array.isArray(body)) throw new Error("dev.to sent something other than a list")
 
   const articles = body.map(toArticle).filter((article) => article !== null)
-  if (body.length > 0 && articles.length === 0) throw new Error("dev.to changed its article format")
+  // There are published posts, so an empty list means something went wrong at dev.to.
+  if (articles.length === 0) throw new Error("dev.to sent no usable articles")
   return articles
 }
 

@@ -44,7 +44,7 @@ export default async function OpengraphImage() {
             color: "#6b6b70",
           }}
         >
-          vikaspritam.vercel.app
+          {new URL(site.url).host}
         </div>
       </div>
     ),

@@ -48,6 +48,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
+  alternateName: site.handle,
   url: site.url,
   email: `mailto:${site.email}`,
   description: `${hero.role} ${hero.summary}`,

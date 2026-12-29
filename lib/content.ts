@@ -65,7 +65,7 @@ export interface StackGroup {
   items: string[]
 }
 
-export type SocialIcon = "github" | "linkedin" | "x" | "mail"
+export type SocialIcon = "github" | "linkedin" | "x" | "devto" | "mail"
 
 /** A link shown as an icon only. */
 export interface SocialLink {
@@ -80,8 +80,9 @@ export interface SocialLink {
 }
 
 export const site = {
-  url: "https://vikaspritam.vercel.app",
+  url: "https://www.vikaspritam.dev",
   name: "Vikas Pritam S",
+  handle: "coldpacket",
   title: "Vikas Pritam S — Backend & Infrastructure",
   description:
     "Backend and infrastructure. I build services, developer tools, and the systems that run them.",
@@ -90,6 +91,7 @@ export const site = {
 
 export const hero = {
   name: "Vikas Pritam S",
+  handle: "Online as coldpacket",
   role: "Backend and infrastructure.",
   proof:
     "Built unbotch, a Go CLI shipped on Homebrew and Scoop. 3rd-year CS at SRM Chennai, looking for summer 2027 backend and infrastructure internships.",
@@ -126,7 +128,7 @@ export const flagship: FlagshipProject = {
     "Run it again",
   ],
   facts: [
-    { label: "Status", value: "Early, in active development. Latest release 0.7.0." },
+    { label: "Status", value: "Early, in active development" },
     { label: "Install", value: "Homebrew, Scoop, an install script or a download" },
     { label: "Tested", value: "On Windows, macOS and Linux in CI" },
     {
@@ -196,6 +198,12 @@ export const projects: Project[] = [
         href: "https://github.com/pritam-ago/driftjs",
         external: true,
         hint: " for drift",
+      },
+      {
+        label: "releases",
+        href: "https://github.com/pritam-ago/driftjs/releases",
+        external: true,
+        hint: " of drift",
       },
     ],
   },
@@ -276,7 +284,7 @@ export const devto = {
   profile: "https://dev.to/coldpacket",
 } as const
 
-/** Shown when DEV.to can’t be reached during a build. The live list comes from lib/devto.ts. */
+/** Shown when a build can’t get a usable list from DEV.to. The live list comes from lib/devto.ts. */
 export const fallbackArticles: Article[] = [
   {
     title: "I got tired of setup errors, so I built a tool that fixes them without AI",
@@ -346,6 +354,13 @@ export const socialLinks: SocialLink[] = [
     label: "X (coldpacket)",
     title: "X (coldpacket)",
     href: "https://x.com/coldpacket",
+    external: true,
+  },
+  {
+    icon: "devto",
+    label: "DEV.to (coldpacket)",
+    title: "DEV.to (coldpacket)",
+    href: devto.profile,
     external: true,
   },
 ]

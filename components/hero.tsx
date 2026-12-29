@@ -20,6 +20,7 @@ export function Hero() {
       >
         {hero.name}
       </h1>
+      <p className="mt-2 text-muted">{hero.handle}</p>
       <p className="mt-6 lg:mt-4">{hero.role}</p>
       <p className="mt-3 lg:text-sm lg:leading-relaxed">{hero.proof}</p>
       <p className="mt-3 text-muted lg:text-sm lg:leading-relaxed">{hero.summary}</p>
