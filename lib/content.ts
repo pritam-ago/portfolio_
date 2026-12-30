@@ -152,7 +152,7 @@ export const flagship: FlagshipProject = {
   links: [
     {
       label: "site",
-      href: "https://pritam-ago.github.io/unbotch/",
+      href: "https://unbotch.dev/",
       external: true,
       hint: " for unbotch",
     },
