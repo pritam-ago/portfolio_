@@ -86,10 +86,9 @@ export const site = {
   handle: "coldpacket",
   /** The name most people would search for. */
   shortName: "Vikas Pritam",
-  university: "SRM Institute of Science and Technology",
-  title: "Vikas Pritam S (coldpacket) — Backend & Infrastructure",
+  title: "Vikas Pritam S (coldpacket) — unbotch and developer tools",
   description:
-    "Vikas Pritam S, online as coldpacket. CS student in Chennai building backend services and developer tools in Go, including unbotch.",
+    "Vikas Pritam (coldpacket) builds unbotch, a CLI that helps fix project setup errors without AI. Also drift (Postgres), purrl (file search) and file storage.",
   /** For the sitemap. Change it only when the page’s content really changes; Google ignores dates it can’t trust. */
   updated: "2026-12-30",
   email: "pritamsocrates@gmail.com",
@@ -98,9 +97,9 @@ export const site = {
 export const hero = {
   name: "Vikas Pritam S",
   handle: "Online as coldpacket",
-  role: "Backend and infrastructure.",
+  role: "I build unbotch, a Go CLI that runs a project and helps fix its setup errors. No AI.",
   proof:
-    "Built unbotch, a Go CLI shipped on Homebrew and Scoop. 3rd-year CS at SRM Chennai, looking for summer 2027 backend and infrastructure internships.",
+    "It’s on Homebrew and Scoop. I also built drift (undo for a dev Postgres), purrl (find files by describing them) and a multi-tenant file storage app.",
   summary: "I build services, developer tools, and the systems that run them.",
 } as const
 
@@ -301,9 +300,10 @@ export const fallbackArticles: Article[] = [
 
 export const about: string[] = [
   // Says plainly who coldpacket is, for people and for search engines. Keep both names in it.
-  "coldpacket is the name I use online. I’m Vikas Pritam, a CS student in Chennai. I built unbotch, drift, purrl and Touchy Bandit, I write on DEV.to, and I post what I’m learning on X.",
-  "I’m at SRM, graduating in 2028. I’ve been writing code for about seven years, and most of what I enjoy sits behind the interface — request paths, data models, the parts that decide whether a thing holds up under load.",
+  "coldpacket is the name I use online. I’m Vikas Pritam. I built unbotch, drift, purrl, a file storage app and Touchy Bandit, I write on DEV.to, and I post what I’m learning on X.",
+  "I’ve been writing code for about seven years, and most of what I enjoy sits behind the interface — request paths, data models, the parts that decide whether a thing holds up under load.",
   "Right now I’m going deeper into Go by starting a small Redis server from scratch: TCP, the wire protocol, expiry, persistence. Raft is next. I’d rather self-host a thing and understand it end to end than wire together someone else’s managed service, and I’m working toward backend, infrastructure and security.",
+  "I’m studying CS at SRM in Chennai, graduating in 2028.",
 ]
 
 export const stackGroups: StackGroup[] = [
@@ -327,7 +327,7 @@ export const stackGroups: StackGroup[] = [
 ]
 
 export const contact = {
-  blurb: "Open to backend and infrastructure internships and roles, and to talking about anything self-hosted.",
+  blurb: "Happy to talk about unbotch, backend and infrastructure work, or anything self-hosted.",
   email: site.email,
   issues: {
     label: "Report an unbotch problem on GitHub",
