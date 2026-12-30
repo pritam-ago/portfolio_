@@ -46,8 +46,9 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": websiteId,
       url: `${site.url}/`,
-      name: site.name,
-      alternateName: [site.handle, site.shortName],
+      // Google may show this above the page title in results, in place of the domain.
+      name: site.handle,
+      alternateName: [site.name, site.shortName, "vikaspritam.dev"],
       publisher: { "@id": personId },
     },
     {
