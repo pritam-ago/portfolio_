@@ -100,7 +100,7 @@ export const hero = {
   role: "I build unbotch, a Go CLI that runs a project and helps fix its setup errors. No AI.",
   proof:
     "It’s on Homebrew and Scoop. I also built drift (undo for a dev Postgres), purrl (find files by describing them) and a multi-tenant file storage app.",
-  summary: "Looking for summer 2027 backend and infrastructure internships.",
+  summary: "I build services, developer tools, and the systems that run them.",
 } as const
 
 export const resumeLink: InlineLink = {
@@ -327,7 +327,7 @@ export const stackGroups: StackGroup[] = [
 ]
 
 export const contact = {
-  blurb: "Open to backend and infrastructure internships and roles, and to talking about anything self-hosted.",
+  blurb: "Happy to talk about unbotch, backend and infrastructure work, or anything self-hosted.",
   email: site.email,
   issues: {
     label: "Report an unbotch problem on GitHub",
