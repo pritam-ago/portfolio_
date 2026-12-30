@@ -7,7 +7,7 @@ import { Hero } from "@/components/hero"
 import { Stack } from "@/components/stack"
 import { Work } from "@/components/work"
 import { Writing } from "@/components/writing"
-import { flagship, hero, projects, site, socialLinks } from "@/lib/content"
+import { flagship, projects, site, socialLinks, stackGroups } from "@/lib/content"
 
 // Set here and not in the root layout, where every other page would claim to be the home page.
 export const metadata: Metadata = {
@@ -19,18 +19,22 @@ export const metadata: Metadata = {
 const websiteId = `${site.url}/#website`
 const personId = `${site.url}/#person`
 
-/** The projects the About section names, matched to their entries in lib/content.ts. */
-const ownWork = [flagship, ...projects.filter((project) => ["Touchy Bandit", "drift", "purrl"].includes(project.name))]
+const languages = stackGroups.find((group) => group.label === "Languages")?.items ?? []
+
+/** unbotch first, then the rest in page order. */
+const ownWork = [flagship, ...projects]
 
 const workJsonLd = ownWork.map((project) => {
   const source = project.links.find((link) => link.label === "source")
+  const language = project.stack.find((item) => languages.includes(item))
   return {
     "@type": source ? "SoftwareSourceCode" : "CreativeWork",
     "@id": `${site.url}/#${project.name.toLowerCase().replaceAll(" ", "-")}`,
     name: project.name,
     description: project.description,
     url: project.links[0].href,
-    ...(source ? { codeRepository: source.href, programmingLanguage: project.stack[0] } : {}),
+    ...(source ? { codeRepository: source.href } : {}),
+    ...(source && language ? { programmingLanguage: language } : {}),
     author: { "@id": personId },
   }
 })
@@ -61,8 +65,7 @@ const jsonLd = {
       alternateName: [site.handle, site.shortName],
       url: `${site.url}/`,
       email: `mailto:${site.email}`,
-      description: `${hero.role} ${hero.summary}`,
-      affiliation: { "@type": "CollegeOrUniversity", name: site.university },
+      description: site.description,
       sameAs: socialLinks.map((link) => link.href),
     },
     ...workJsonLd,

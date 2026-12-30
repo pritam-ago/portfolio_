@@ -33,7 +33,7 @@ export default async function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 84, fontWeight: 500, letterSpacing: "-0.03em" }}>{hero.name}</div>
           <div style={{ fontSize: 32, marginTop: 28 }}>{hero.role}</div>
-          <div style={{ fontSize: 32, marginTop: 6, color: "#6b6b70" }}>{hero.summary}</div>
+          <div style={{ fontSize: 32, marginTop: 6, color: "#6b6b70" }}>{hero.handle}</div>
         </div>
         <div
           style={{
